@@ -7,9 +7,10 @@ Run against a saved Git patch with Python 3.8+; no packages or network needed. U
 ```sh
 python scan-patch.py changes.patch
 python test-scan.py
+python test-git-cli.py
 ```
 
-0 = no candidates, 1 = review candidates found, 2 = input error. A clean scan is not a passing typecheck. For focused review, use Git pathspecs only if you know which files constitute the candidate.
+0 = no candidates, 1 = review candidates found, 2 = input error. Standalone and trailing comment-shaped text are both flagged. Strings that resemble comments can be false positives; confirm candidates with the actual compiler. A clean scan is not a passing typecheck. For focused review, use Git pathspecs only if you know which files constitute the candidate.
 
 ## بالعربي
 

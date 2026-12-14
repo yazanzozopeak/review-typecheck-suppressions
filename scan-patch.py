@@ -1,10 +1,10 @@
-"""Find line-leading TypeScript suppression candidates in an ordinary Git patch."""
+"""Find TypeScript suppression candidates in an ordinary Git patch."""
 import re
 import sys
 from pathlib import Path
 
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
-DIRECTIVE = re.compile(r"^\s*(?://+|/\*+|\*)\s*@(ts-ignore|ts-nocheck|ts-expect-error)\b")
+DIRECTIVE = re.compile(r"(?://+|/\*+|^\s*\*)\s*@(ts-ignore|ts-nocheck|ts-expect-error)(?![\w-])")
 
 def scan(patch):
     path = ""
@@ -20,7 +20,7 @@ def scan(patch):
             number, remaining = int(h[1]), int(h[2] or 1)
         elif remaining and line.startswith(("+", " ")):
             if line.startswith("+") and path.endswith((".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")):
-                hit = DIRECTIVE.match(line[1:])
+                hit = DIRECTIVE.search(line[1:])
                 if hit:
                     yield path, number, hit[1]
             number += 1

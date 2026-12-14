@@ -39,6 +39,18 @@ class ScanTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(scan("@@@ -1,1 -1,1 +1,1 @@@\n"))
 
+    def test_trailing_comment(self):
+        patch = "--- a/a.ts\n+++ b/a.ts\n@@ -1 +1,2 @@\n const a = 1;\n+const b = 2; // @ts-ignore\n"
+        self.assertEqual(list(scan(patch)), [("b/a.ts", 2, "ts-ignore")])
+
+    def test_text_imitation_is_only_a_candidate(self):
+        patch = '--- a/a.ts\n+++ b/a.ts\n@@ -0,0 +1 @@\n+const a = "// @ts-ignore";\n'
+        self.assertEqual(list(scan(patch)), [("b/a.ts", 1, "ts-ignore")])
+
+    def test_suffix_is_not_a_directive(self):
+        patch = "--- a/a.ts\n+++ b/a.ts\n@@ -0,0 +1 @@\n+// @ts-ignore-custom\n"
+        self.assertEqual(list(scan(patch)), [])
+
     def test_invalid_input_is_not_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp, "file")
