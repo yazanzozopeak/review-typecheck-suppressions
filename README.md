@@ -19,3 +19,10 @@ python test-git-cli.py
 ## Evidence
 
 Motivated by a [developer report about suppression directives](https://www.reddit.com/r/ClaudeAI/comments/1yax7oq/claude_can_ignore_your_claudemd_but_it_cant/), not a measure of frequency. TypeScript documents [expect-error and unused directives](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html#ts-expect-error-comments).
+
+## Related ZoZoPeak projects | مشاريع ZoZoPeak المرتبطة
+
+- [Keep Agent Edits in Scope — scoped Git changes](https://github.com/yazanzozopeak/keep-agent-edits-in-scope)
+- [Verify Test Receipts — confirm test execution](https://github.com/yazanzozopeak/verify-test-receipts)
+- [Public project directory | دليل جميع المشاريع العامة](https://github.com/yazanzozopeak/zozopeak-tools-showcase/blob/main/PROJECTS.md)
+
